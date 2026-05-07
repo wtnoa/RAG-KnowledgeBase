@@ -1,0 +1,40 @@
+# RAG Vector Knowledge Base - Configuration
+# Copy this file to config.yaml and fill in your API keys.
+
+# LLM Configuration
+llm:
+  provider: deepseek
+  model: deepseek-chat          # or deepseek-reasoner
+  api_key: "YOUR_API_KEY_HERE"
+
+# ChromaDB Configuration
+chroma:
+  host: localhost
+  port: 8000
+  collection: project_plans
+  persist_path: data/chroma
+
+# Embedding Configuration
+embedding:
+  provider: siliconflow         # Free tier available
+  model: Qwen/Qwen2.5-7B-Instruct
+  api_key: "YOUR_API_KEY_HERE"
+
+# Ingestion Configuration
+ingest:
+  max_chunk_size: 300
+  min_chunk_size: 10
+  table_row_split: true
+  extract_numeric: true
+
+# Retrieval Configuration
+retrieval:
+  top_k: 5
+  module_bonus: 0.2
+  rerank_enabled: true
+
+# Wiki Q&A Configuration
+wiki:
+  max_context_tokens: 2000
+  max_tokens: 1024
+  temperature: 0.3
